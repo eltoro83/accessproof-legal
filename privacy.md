@@ -2,7 +2,7 @@
 
 Stand: 1. Januar 2027
 
-Verantwortlich: Pascal Stier, ADRESSE_EINTRAGEN, Deutschland
+Verantwortlich: Pascal Stier, c/o Akteno#2742, Am Hauptbahnhof 12, 60329 Frankfurt am Main, Deutschland
 Kontakt: jira@pascalstier.de
 
 ## 1. Zweck der App
@@ -60,7 +60,7 @@ Personenbezogene Daten bleiben so lange lesbar, wie sie in Jira gespeichert sind
 
 Last updated: 1 January 2027
 
-Controller: Pascal Stier, ADRESSE_EINTRAGEN, Germany — jira@pascalstier.de
+Controller: Pascal Stier, c/o Akteno#2742, Am Hauptbahnhof 12, 60329 Frankfurt am Main, Germany — jira@pascalstier.de
 
 AccessProof reads Jira project data to produce an access report: which users hold which permissions, where those permissions originate, and when they were last active. The app does not modify Jira data.
 

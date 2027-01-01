@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AccessProof — Documentation</title>
+<style>
+  :root { --fg:#172b4d; --mut:#5e6c84; --line:#dfe1e6; --accent:#0b3b5a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f4f5f7; color:var(--fg); font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:820px; margin:40px auto; background:#fff; padding:48px 40px; border:1px solid var(--line); border-radius:8px; }
+  h1 { font-size:26px; margin:0 0 6px; }
+  h2 { font-size:20px; margin:34px 0 10px; padding-top:14px; border-top:1px solid var(--line); }
+  h3 { font-size:16px; margin:22px 0 6px; color:var(--accent); }
+  nav { background:#fff; border:1px solid var(--line); border-radius:8px; padding:14px 18px; margin-bottom:24px; font-size:15px; }
+  nav a { display:inline-block; margin-right:16px; }
+  ul, ol { padding-left:22px; }
+  code { background:#f0f2f5; padding:1px 5px; border-radius:4px; font-size:14px; }
+  .mut { color:var(--mut); font-size:14px; }
+  a { color:#0052cc; }
+  @media (max-width:640px){ main { margin:0; border:0; border-radius:0; padding:26px 18px; } }
+</style>
+</head>
+<body>
+<main>
+<h1>AccessProof — Documentation</h1>
+<p class="mut">Access review for Jira · Last updated 1 January 2027 · Support: <a href="mailto:jira@pascalstier.de">jira@pascalstier.de</a></p>
+
+<nav>
+  <a href="#start">Getting started</a>
+  <a href="#report">Reading the report</a>
+  <a href="#export">Export</a>
+  <a href="#limits">Limits</a>
+  <a href="#trouble">Troubleshooting</a>
+</nav>
+
+<h2 id="start">Getting started</h2>
+<ol>
+  <li>Install the app as a Jira admin (Settings → Apps → Find new apps).</li>
+  <li>Open <strong>Settings → Apps → Access Review</strong>.</li>
+  <li>Pick a project from the dropdown, or narrow the list with the filter field.</li>
+  <li>Choose a time range for last activity: 30, 90, 180 days or unlimited.</li>
+  <li>Select <strong>Run check</strong>.</li>
+</ol>
+<p>The app only reads. Nothing in Jira is changed, no issue is touched.</p>
+
+<h2 id="report">Reading the report</h2>
+<p>Each row is one account with access to the project:</p>
+<ul>
+  <li><strong>User</strong> – display name of the person, app or bot.</li>
+  <li><strong>Permissions</strong> – the first three, ordered by weight in an audit (administration first). The rest sit behind <code>+ N more</code>.</li>
+  <li><strong>Access via</strong> – where the grant comes from: group, project role, direct grant or application role.</li>
+  <li><strong>Last activity</strong> – the last time the account worked on an issue in the project, within the chosen range.</li>
+</ul>
+<p>Access that cannot be resolved to individual accounts – for example <em>Anyone, even without login</em> or portal customers – is listed in a separate panel below the table. It still counts as access.</p>
+<p>A dash in <strong>Last activity</strong> means no activity inside the chosen range. It does not mean the access is unused: rights stay in place whether or not somebody works.</p>
+
+<h2 id="export">Export</h2>
+<p><strong>Download CSV</strong> writes the full report, not just the three visible permissions. The header block records project, time range, check timestamp and the checking account. The timestamp is set on the server, so a wrong browser clock does not affect it.</p>
+<p>The column separator is a semicolon and the file carries a BOM, which German Excel opens directly. In Numbers, choose semicolon as the separator in the import dialog.</p>
+<p>If a result is incomplete (rate limit or size limits), the file contains a warning line starting with <code>#</code>. Do not file such a report without checking the cause.</p>
+
+<h2 id="limits">Limits</h2>
+<ul>
+  <li>One project per check. To cover several projects, run one check each.</li>
+  <li>The report reflects the moment of the check. It is evidence for a date, not a live view.</li>
+  <li>Very large projects can hit runtime or rate limits. The app then shows a warning and marks the export.</li>
+  <li>Permissions are displayed, not edited. Use Jira's permission scheme for changes.</li>
+</ul>
+
+<h2 id="trouble">Troubleshooting</h2>
+<h3>CSV export blocked</h3>
+<p>No active licence, or the free tier is exceeded. On-screen checks keep working. Get a licence from the Marketplace listing.</p>
+<h3>Empty report</h3>
+<p>Either the project has no activity in the chosen range, or the app cannot see the project. Try "unlimited" first; if rows then appear, the time range was the cause.</p>
+<h3>Unexpected holders</h3>
+<p>Jira grants access through groups. If a group carries the permission, every member appears. That is intended – it is exactly the access an audit wants to see.</p>
+
+<h2>Support</h2>
+<p>Bug reports and questions: <a href="mailto:jira@pascalstier.de">jira@pascalstier.de</a>. Responses usually within two working days, in German or English. Please include project key, time of the check and, if possible, a screenshot.</p>
+<p class="mut">Privacy policy and terms: <a href="https://eltoro83.github.io/accessproof-legal/">accessproof-legal</a></p>
+</main>
+</body>
+</html>

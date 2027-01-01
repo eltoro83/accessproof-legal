@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>AccessProof — Datenschutz und Bedingungen</title>
+<style>
+  :root { --fg:#172b4d; --mut:#5e6c84; --line:#dfe1e6; --bg:#fff; --accent:#0b3b5a; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:#f4f5f7; color:var(--fg);
+         font:16px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif; }
+  main { max-width:760px; margin:40px auto; background:var(--bg); padding:48px 40px;
+         border:1px solid var(--line); border-radius:8px; }
+  header { display:flex; align-items:center; gap:14px; margin-bottom:32px; }
+  header svg { flex:none; }
+  h1 { font-size:26px; margin:0; }
+  h2 { font-size:19px; margin:34px 0 10px; }
+  h3 { font-size:16px; margin:26px 0 8px; color:var(--accent); }
+  p, li { margin:8px 0; }
+  ul { padding-left:22px; }
+  .mut { color:var(--mut); font-size:14px; }
+  hr { border:0; border-top:1px solid var(--line); margin:38px 0; }
+  a { color:#0052cc; }
+  @media (max-width:640px){ main { margin:0; border:0; border-radius:0; padding:28px 20px; } }
+</style>
+</head>
+<body>
+<main>
+<header>
+  <svg width="40" height="40" viewBox="0 0 512 512" aria-hidden="true">
+    <rect width="512" height="512" rx="40" fill="#0b3b5a"/>
+    <path d="M256 122h105v180l-105 90-105-90V122z" fill="#fff"/>
+    <path d="M212 222l28 32 48-40" fill="none" stroke="#0b3b5a" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/>
+  </svg>
+  <h1>AccessProof — Datenschutz und Bedingungen</h1>
+</header>
+
+<p class="mut">Stand: 1. Januar 2027 · Verantwortlich: Pascal Stier, ADRESSE_EINTRAGEN, Deutschland · <a href="mailto:jira@pascalstier.de">jira@pascalstier.de</a></p>
+
+<h2>Datenschutzerklärung</h2>
+
+<h3>1. Zweck der App</h3>
+<p>AccessProof liest Jira-Projektdaten, um Administratoren einen Zugriffsnachweis zu erstellen: welche Nutzer welche Rechte haben, woher diese Rechte stammen und wann zuletzt gearbeitet wurde. Die App ändert keine Jira-Daten.</p>
+
+<h3>2. Welche Daten verarbeitet werden</h3>
+<p>Beim Aufruf einer Prüfung liest die App über die Atlassian-REST-API:</p>
+<ul>
+  <li>Projektname, Projektschlüssel und Projekt-ID</li>
+  <li>Berechtigungsschemata, Projektrollen, Gruppen und deren Mitglieder</li>
+  <li>Anzeigenamen, Account-IDs und – sofern der Schalter „E-Mail-Adressen anzeigen" aktiv ist – E-Mail-Adressen der Nutzer mit Projektzugriff</li>
+  <li>Zeitstempel der letzten Aktivität je Nutzer</li>
+  <li>Sicherheitsstufen des Projekts</li>
+</ul>
+
+<h3>3. Wo die Daten verarbeitet werden</h3>
+<p>Die Verarbeitung findet ausschließlich auf der von Atlassian betriebenen Forge-Plattform statt, in der Datenresidenz-Region der jeweiligen Jira-Instanz. Die App ruft keine externen Dienste auf, verwendet kein Analytics und setzt keine Cookies.</p>
+<p>Der CSV-Export wird im Browser erzeugt; die Datei entsteht lokal und wird nicht an uns übertragen.</p>
+
+<h3>4. Speicherung</h3>
+<p>Die App speichert in Version 1 keine Prüfergebnisse dauerhaft. Es fallen lediglich zwei flüchtige Speicherstände an: ein Zwischenspeicher für den Lizenzstatus (maximal zehn Minuten) und das Ergebnis einer Prüfung im Arbeitsspeicher der Browser-Sitzung, bis die Seite verlassen wird.</p>
+<p>Mit späteren Versionen, die Berichtsverläufe anbieten, werden Prüfergebnisse in der Forge-Speicherung der jeweiligen Instanz abgelegt. Diese Erklärung wird dann vor Veröffentlichung angepasst.</p>
+
+<h3>5. Rechtsgrundlage</h3>
+<p>Art. 6 Abs. 1 lit. b DSGVO (Vertragserfüllung) für den Betrieb der App, Art. 6 Abs. 1 lit. f DSGVO (berechtigtes Interesse an Zugriffstransparenz und Auditierbarkeit) für die Erstellung der Nachweise.</p>
+
+<h3>6. Empfänger</h3>
+<p>Atlassian als Betreiber der Plattform. Eine Weitergabe an sonstige Dritte findet nicht statt.</p>
+
+<h3>7. Rechte der betroffenen Personen</h3>
+<p>Auskunft, Berichtigung, Löschung, Einschränkung der Verarbeitung, Datenübertragbarkeit und Widerspruch nach Art. 15–21 DSGVO, jederzeit über <a href="mailto:jira@pascalstier.de">jira@pascalstier.de</a>. Beschwerde bei der zuständigen Aufsichtsbehörde ist möglich.</p>
+
+<h3>8. Dauer</h3>
+<p>Personenbezogene Daten bleiben so lange lesbar, wie sie in Jira gespeichert sind. Die App führt keine eigene Kopie.</p>
+
+<h3>9. Änderungen</h3>
+<p>Änderungen dieser Erklärung werden an dieser Stelle veröffentlicht.</p>
+
+<hr>
+
+<h2 id="terms">Nutzungsbedingungen</h2>
+<p>Die Nutzung von AccessProof erfolgt auf Grundlage der Bedingungen des Atlassian Marketplace. Ergänzend gilt:</p>
+<ul>
+  <li>Die App stellt Zugriffsinformationen aus Jira dar. Maßgeblich bleibt die Konfiguration in Jira selbst; aus der Darstellung entsteht keine Gewähr für die Vollständigkeit eines Audits.</li>
+  <li>Bei großen Instanzen kann ein Bericht unvollständig ausfallen. Das wird in Ansicht und Export gekennzeichnet.</li>
+  <li>Support über <a href="mailto:jira@pascalstier.de">jira@pascalstier.de</a>, üblich sind Antworten binnen zwei Werktagen.</li>
+  <li>Änderungen der App erfolgen mit Ankündigung; Funktionsumfang kann sich erweitern.</li>
+</ul>
+
+<hr>
+
+<h2 id="privacy-en">Privacy Policy (English)</h2>
+<p class="mut">Controller: Pascal Stier, ADRESSE_EINTRAGEN, Germany — <a href="mailto:jira@pascalstier.de">jira@pascalstier.de</a></p>
+<p>AccessProof reads Jira project data to produce an access report: which users hold which permissions, where those permissions originate, and when they were last active. The app does not modify Jira data.</p>
+<p><strong>Data processed:</strong> project name, key and ID; permission schemes, project roles, groups and members; display names, account IDs and, if the e-mail toggle is on, e-mail addresses of users with access; last activity timestamps; security levels.</p>
+<p><strong>Where:</strong> exclusively on Atlassian's Forge platform, in the data residency region of the Jira instance. No external services, no analytics, no cookies. The CSV export is generated in the browser and never uploaded.</p>
+<p><strong>Storage:</strong> no persistent storage of results in version 1. Only a licence-status cache (max. 10 minutes) and the in-memory result of the current browser session.</p>
+<p><strong>Legal basis:</strong> Art. 6(1)(b) and (f) GDPR. <strong>Recipients:</strong> Atlassian. <strong>Rights:</strong> access, rectification, erasure, restriction, portability, objection via e-mail, plus complaint to a supervisory authority.</p>
+</main>
+</body>
+</html>
